@@ -1,5 +1,6 @@
 
 
+
 export type Student = {
   id: string;
   name: string;
@@ -250,7 +251,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Build beautiful and interactive user interfaces.',
     iconName: 'Palette',
     playlists: [
-      { id: 'pl1', title: 'React JS Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbkArh34esdRCkv2o2n31fRI', description: 'A comprehensive playlist covering React from basics to advanced topics.' },
+      { id: 'pl1', title: 'React JS Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=CgkZ7MvWUAA', description: 'A comprehensive playlist covering React from basics to advanced topics.' },
       { id: 'pl2', title: 'Next.js 14 Full Course', author: 'Dave Gray', url: 'https://www.youtube.com/playlist?list=PL0Zuz27SZ-6Pk-QJId_41V2a-x9Wvnj36', description: 'Learn the latest version of the most popular React framework.' },
     ]
   },
