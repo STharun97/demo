@@ -25,10 +25,12 @@ export async function getAIMentorResponse(
   const newHistory: Message[] = [...history, { role: "user", content: query }];
 
   try {
-    const input: AIMentorGuidanceInput = { query };
-    if (history.length > 1) { // Don't send the first assistant message
-        input.history = history.slice(1);
-    }
+    const input: AIMentorGuidanceInput = { 
+      query,
+      // Pass all messages except the very first assistant welcome message
+      history: newHistory.slice(1, -1)
+    };
+    
     const response = await getAIMentorGuidance(input);
     
     const updatedHistory = [...newHistory, { role: "assistant" as const, content: response.guidance }];
