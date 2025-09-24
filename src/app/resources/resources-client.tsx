@@ -6,11 +6,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ResourceDomain, ResourcePlaylist } from '@/lib/data';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, Youtube, Bookmark, ArrowRight } from 'lucide-react';
+import { Search, Youtube, Bookmark, ArrowRight, Palette, Database, Code, Bot, Cpu, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
+
+const iconMap = {
+    Palette,
+    Database,
+    Code,
+    Bot,
+    Cpu,
+    ShieldCheck
+};
 
 export default function ResourcesClientPage({ resourceDomains }: { resourceDomains: ResourceDomain[] }) {
   const [activeDomain, setActiveDomain] = useState<ResourceDomain | null>(resourceDomains[0]);
+
+  const ActiveIcon = activeDomain ? iconMap[activeDomain.iconName] : null;
 
   return (
     <div className="space-y-8">
@@ -32,26 +43,29 @@ export default function ResourcesClientPage({ resourceDomains }: { resourceDomai
                   <CardTitle>Domains</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-1 p-2">
-                  {resourceDomains.map((domain) => (
-                    <Button
-                      key={domain.id}
-                      variant={activeDomain?.id === domain.id ? "secondary" : "ghost"}
-                      className="justify-start"
-                      onClick={() => setActiveDomain(domain)}
-                    >
-                      <domain.icon className="mr-2 h-4 w-4" />
-                      {domain.name}
-                    </Button>
-                  ))}
+                  {resourceDomains.map((domain) => {
+                    const Icon = iconMap[domain.iconName];
+                    return (
+                        <Button
+                        key={domain.id}
+                        variant={activeDomain?.id === domain.id ? "secondary" : "ghost"}
+                        className="justify-start"
+                        onClick={() => setActiveDomain(domain)}
+                        >
+                        <Icon className="mr-2 h-4 w-4" />
+                        {domain.name}
+                        </Button>
+                    )
+                  })}
                 </CardContent>
               </Card>
             </div>
             <div className="lg:col-span-3">
-              {activeDomain ? (
+              {activeDomain && ActiveIcon ? (
                 <div className="space-y-6">
                     <div>
                         <h2 className="text-2xl font-bold flex items-center gap-2">
-                           <activeDomain.icon className="w-6 h-6 text-primary" />
+                           <ActiveIcon className="w-6 h-6 text-primary" />
                            {activeDomain.name} Resources
                         </h2>
                         <p className="text-muted-foreground mt-1">{activeDomain.description}</p>

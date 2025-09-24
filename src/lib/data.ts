@@ -1,4 +1,5 @@
 
+
 export type Student = {
   id: string;
   name: string;
@@ -43,7 +44,7 @@ export type ResourceDomain = {
   id: string;
   name: string;
   description: string;
-  icon: React.ElementType;
+  iconName: 'Palette' | 'Database' | 'Code' | 'Bot' | 'Cpu' | 'ShieldCheck';
   playlists: ResourcePlaylist[];
 }
 
@@ -242,14 +243,12 @@ export const campuses: Campus[] = [
     },
 ];
 
-import { Code, Bot, Database, ShieldCheck, Palette, Cpu } from 'lucide-react';
-
 export const resourceDomains: ResourceDomain[] = [
   {
     id: 'frontend',
     name: 'Frontend',
     description: 'Build beautiful and interactive user interfaces.',
-    icon: Palette,
+    iconName: 'Palette',
     playlists: [
       { id: 'pl1', title: 'React JS Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbkArh34esdRCkv2o2n31fRI', description: 'A comprehensive playlist covering React from basics to advanced topics.' },
       { id: 'pl2', title: 'Next.js 14 Full Course', author: 'Dave Gray', url: 'https://www.youtube.com/playlist?list=PL0Zuz27SZ-6Pk-QJId_41V2a-x9Wvnj36', description: 'Learn the latest version of the most popular React framework.' },
@@ -259,7 +258,7 @@ export const resourceDomains: ResourceDomain[] = [
     id: 'backend',
     name: 'Backend',
     description: 'Power applications with robust server-side logic.',
-    icon: Database,
+    iconName: 'Database',
     playlists: [
       { id: 'pl3', title: 'Node.js and Express.js', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=Oe421EPjeBE', description: 'Master backend development with Node.js and Express in this comprehensive course.' },
     ]
@@ -268,7 +267,7 @@ export const resourceDomains: ResourceDomain[] = [
     id: 'fullstack',
     name: 'Full-Stack',
     description: 'Develop both the client and server side of applications.',
-    icon: Code,
+    iconName: 'Code',
     playlists: [
         { id: 'pl4', title: 'MERN Stack Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=MongoDB-Express-React-Node-js', description: 'Learn to build full-stack applications with MongoDB, Express, React, and Node.js.' },
     ]
@@ -277,7 +276,7 @@ export const resourceDomains: ResourceDomain[] = [
     id: 'ai-ml',
     name: 'AI / ML',
     description: 'Explore the world of artificial intelligence and machine learning.',
-    icon: Bot,
+    iconName: 'Bot',
     playlists: [
         { id: 'pl5', title: 'Machine Learning for Everybody', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=i_LwzRVP7bg', description: 'A beginner-friendly introduction to the concepts of Machine Learning.' },
     ]
@@ -286,7 +285,7 @@ export const resourceDomains: ResourceDomain[] = [
     id: 'data-science',
     name: 'Data Science',
     description: 'Analyze data to extract meaningful insights.',
-    icon: Cpu,
+    iconName: 'Cpu',
     playlists: [
         { id: 'pl6', title: 'Data Science Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=ua-CiDNNj30', description: 'A comprehensive playlist covering all aspects of data science, from Python basics to advanced machine learning.' },
     ]
@@ -295,7 +294,7 @@ export const resourceDomains: ResourceDomain[] = [
     id: 'cybersecurity',
     name: 'Cybersecurity',
     description: 'Protect systems and data from cyber threats.',
-    icon: ShieldCheck,
+    iconName: 'ShieldCheck',
     playlists: [
         { id: 'pl7', title: 'Cybersecurity Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=HG6eL_fP1g0', description: 'Learn the fundamentals of cybersecurity and ethical hacking in this full-length course.' },
     ]
