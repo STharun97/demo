@@ -208,6 +208,8 @@ export const campuses: Campus[] = [
         imageUrl: 'https://picsum.photos/seed/202/800/400',
         posts: [
              { id: 'post3', author: students[1], content: 'Just published a new paper on Computer Vision techniques for satellite imagery analysis. Check it out on my profile!', timestamp: '5 hours ago', likes: 50, comments: 8 },
+             { id: 'post5', author: {id: '98', name: 'John Smith', avatarUrl: 'https://picsum.photos/seed/98/200/200'}, content: 'We are looking for beta testers for our new project management tool. It is designed for student teams. Any one interested?', timestamp: '2 days ago', likes: 23, comments: 5 },
+
         ]
     },
     {
@@ -217,6 +219,8 @@ export const campuses: Campus[] = [
         imageUrl: 'https://picsum.photos/seed/203/800/400',
         posts: [
              { id: 'post4', author: students[3], content: 'Hosted a workshop on "Designing for Accessibility". The turnout was amazing! Thanks everyone for participating.', timestamp: '3 days ago', likes: 88, comments: 21 },
+             { id: 'post6', author: {id: '97', name: 'Emily White', avatarUrl: 'https://picsum.photos/seed/97/200/200'}, content: 'I am looking for a project partner for my class project. The project is about building a drone that can deliver small packages. I have the hardware, I need someone to help me with the software.', timestamp: '4 days ago', likes: 34, comments: 9 },
+
         ]
     },
 ]

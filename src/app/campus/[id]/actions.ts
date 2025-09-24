@@ -2,8 +2,8 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { campuses, currentUser } from '@/lib/data';
 
-// Note: This is a mock action. In a real application, you would save the post to a database.
 export async function createPost(formData: FormData) {
   const content = formData.get('content') as string;
   const campusId = formData.get('campusId') as string;
@@ -14,10 +14,32 @@ export async function createPost(formData: FormData) {
     };
   }
 
+  const campus = campuses.find(c => c.id === campusId);
+  if (!campus) {
+    return {
+        error: 'Campus not found.',
+    }
+  }
+
+  // Create a new post object
+  const newPost = {
+    id: `post${Date.now()}`,
+    author: {
+        id: currentUser.id,
+        name: currentUser.name,
+        avatarUrl: currentUser.avatarUrl,
+    },
+    content,
+    timestamp: 'Just now',
+    likes: 0,
+    comments: 0,
+  };
+
+  // Add the new post to the beginning of the campus's posts array
+  campus.posts.unshift(newPost);
+
   console.log('New Post:', { content, campusId });
 
-  // In a real app, you would add the new post to the `campuses` data here.
-  // Since we are using mock data, we'll just revalidate the path to simulate a refresh.
   revalidatePath(`/campus/${campusId}`);
   return { success: true };
 }
