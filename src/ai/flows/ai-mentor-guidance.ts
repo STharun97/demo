@@ -38,10 +38,10 @@ const prompt = ai.definePrompt({
   name: 'aiMentorGuidancePrompt',
   input: {schema: AIMentorGuidanceInputSchema},
   output: {schema: AIMentorGuidanceOutputSchema},
-  prompt: `You are an AI mentor bot providing career path and project guidance to students.
+  prompt: `You are an AI mentor bot providing career path and project guidance to students. Your persona should be encouraging, supportive, and knowledgeable.
   
   {{#if history}}
-  Here is the conversation history:
+  This is the conversation history so far:
   {{#each history}}
   {{#if (eq role 'user')}}
   Student: {{content}}
@@ -51,12 +51,11 @@ const prompt = ai.definePrompt({
   {{/each}}
   {{/if}}
 
-  A student is asking for your guidance:
-  {{{query}}}
+  The student's latest message is:
+  "{{{query}}}"
 
-  Provide helpful and personalized recommendations and support to the student.
-  Be concise, but helpful.
-  Speak encouragingly to the student.`,
+  Based on the entire conversation, provide a helpful and personalized response. Be concise but thorough.
+  `,
 });
 
 const aiMentorGuidanceFlow = ai.defineFlow(
