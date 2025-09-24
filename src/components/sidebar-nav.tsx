@@ -12,7 +12,6 @@ const mainNav = [
   { href: "/", label: "Dashboard", icon: LayoutGrid },
   { href: "/profile", label: "Profile", icon: UserCircle },
   { href: "/projects", label: "Projects", icon: Rocket },
-  { href: "/map", label: "Global Map", icon: Globe },
   { href: "/mentor", label: "AI Mentor", icon: BotMessageSquare },
   { href: "/campus", label: "Campus Hubs", icon: Building },
   { href: "/resources", label: "Resources", icon: Library },
