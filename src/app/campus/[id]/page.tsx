@@ -6,6 +6,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ThumbsUp, MessageSquare, PenSquare } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
+import { createPost } from './actions';
+import { PostForm } from './components/post-form';
 
 export default async function CampusPage({ params }: { params: { id: string } }) {
   const campus = campuses.find((c) => c.id === params.id);
@@ -33,23 +35,7 @@ export default async function CampusPage({ params }: { params: { id: string } })
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <Avatar>
-                  <AvatarImage src="https://picsum.photos/seed/1/200/200" alt="Your avatar" />
-                  <AvatarFallback>U</AvatarFallback>
-                </Avatar>
-                <Textarea placeholder="Share an idea or start a discussion..." className="flex-1" />
-              </div>
-            </CardHeader>
-            <CardContent className="flex justify-end">
-              <Button>
-                <PenSquare className="mr-2 h-4 w-4" />
-                Post Idea
-              </Button>
-            </CardContent>
-          </Card>
+          <PostForm campusId={campus.id} />
           
           <div className="space-y-6">
             <h2 className="text-2xl font-bold">Campus Feed</h2>
