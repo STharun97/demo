@@ -38,6 +38,22 @@ export type CampusPost = {
     comments: number;
 };
 
+export type ResourceDomain = {
+  id: string;
+  name: string;
+  description: string;
+  icon: React.ElementType;
+  playlists: ResourcePlaylist[];
+}
+
+export type ResourcePlaylist = {
+  id: string;
+  title: string;
+  author: string;
+  url: string;
+  description: string;
+}
+
 export const currentUser: Student = {
     id: '1',
     name: 'Alex Johnson',
@@ -223,4 +239,64 @@ export const campuses: Campus[] = [
 
         ]
     },
+]
+
+import { Code, Bot, Database, ShieldCheck, Palette, Cpu } from 'lucide-react';
+
+export const resourceDomains: ResourceDomain[] = [
+  {
+    id: 'frontend',
+    name: 'Frontend',
+    description: 'Build beautiful and interactive user interfaces.',
+    icon: Palette,
+    playlists: [
+      { id: 'pl1', title: 'React JS Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PL4-IK0AVhVjM0H_tFjSCaEv5_6aYc_2JG', description: 'A comprehensive playlist covering React from basics to advanced topics.' },
+      { id: 'pl2', title: 'Next.js 14 Full Course', author: 'Dave Gray', url: 'https://www.youtube.com/playlist?list=PL0Zuz27SZ-6Pk-QJId_41V2a-x9Wvnj36', description: 'Learn the latest version of the most popular React framework.' },
+    ]
+  },
+  {
+    id: 'backend',
+    name: 'Backend',
+    description: 'Power applications with robust server-side logic.',
+    icon: Database,
+    playlists: [
+      { id: 'pl3', title: 'Node.js and Express.js', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbnadueQ-C5keMQQiQ1rBCde', description: 'Master backend development with Node.js and Express.' },
+    ]
+  },
+    {
+    id: 'fullstack',
+    name: 'Full-Stack',
+    description: 'Develop both the client and server side of applications.',
+    icon: Code,
+    playlists: [
+        { id: 'pl4', title: 'MERN Stack Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLcbrs_12Q00_R285aK2Waz9S9C9i2bJ5h', description: 'Learn to build full-stack applications with MongoDB, Express, React, and Node.js.' },
+    ]
+  },
+  {
+    id: 'ai-ml',
+    name: 'AI / ML',
+    description: 'Explore the world of artificial intelligence and machine learning.',
+    icon: Bot,
+    playlists: [
+        { id: 'pl5', title: 'Machine Learning A-Z', author: 'Kirill Eremenko', url: 'https://www.youtube.com/playlist?list=PL9XvI3_sQ9V8O3Wv1frhiL3-x62vIeF-I', description: 'A complete course on machine learning from A to Z.' },
+    ]
+  },
+  {
+    id: 'data-science',
+    name: 'Data Science',
+    description: 'Analyze data to extract meaningful insights.',
+    icon: Cpu,
+    playlists: [
+        { id: 'pl6', title: 'Data Science Full Course', author: 'Simplilearn', url: 'https://www.youtube.com/playlist?list=PLEiEAq2VkUULYYgj13YHUWmRePqiu8Ddy', description: 'A comprehensive playlist covering all aspects of data science.' },
+    ]
+  },
+  {
+    id: 'cybersecurity',
+    name: 'Cybersecurity',
+    description: 'Protect systems and data from cyber threats.',
+    icon: ShieldCheck,
+    playlists: [
+        { id: 'pl7', title: 'Cybersecurity Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLBv0M5d3-8pB-E-N_wLqY3A_9y3hI-2Sg', description: 'Learn the fundamentals of cybersecurity and ethical hacking.' },
+    ]
+  }
 ]

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Building, Globe, LayoutGrid, BotMessageSquare, Rocket, UserCircle } from "lucide-react";
+import { Building, Globe, LayoutGrid, BotMessageSquare, Rocket, UserCircle, Library } from "lucide-react";
 
 const mainNav = [
   { href: "/", label: "Dashboard", icon: LayoutGrid },
@@ -15,6 +15,7 @@ const mainNav = [
   { href: "/map", label: "Global Map", icon: Globe },
   { href: "/mentor", label: "AI Mentor", icon: BotMessageSquare },
   { href: "/campus", label: "Campus Hubs", icon: Building },
+  { href: "/resources", label: "Resources", icon: Library },
 ];
 
 export function SidebarNav() {
