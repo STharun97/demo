@@ -27,7 +27,7 @@ export async function getAIMentorResponse(
   try {
     const input: AIMentorGuidanceInput = { 
       query,
-      // Pass all messages except the very first assistant welcome message
+      // Pass all messages except the very first assistant welcome message and the current user query
       history: newHistory.slice(1, -1)
     };
     
