@@ -37,7 +37,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI mentor bot providing career path and project guidance to students.
 
   A student is asking for your guidance:
-  {{query}}
+  {{{query}}}
 
   Provide helpful and personalized recommendations and support to the student.
   Be concise, but helpful.
