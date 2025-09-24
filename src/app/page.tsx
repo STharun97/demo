@@ -10,13 +10,13 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Welcome back, {currentUser.name.split(' ')[0]}!</h1>
-          <p className="text-muted-foreground mt-1">Here's your launchpad for today. Innovate, connect, and build the future.</p>
+           <h1 className="text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-primary">Welcome back, {currentUser.name.split(' ')[0]}!</h1>
+          <p className="text-muted-foreground mt-1 text-lg">Here's your launchpad for today. Innovate, connect, and build the future.</p>
         </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="hover:shadow-lg transition-shadow">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Your Profile</CardTitle>
             <UserCircle className="h-4 w-4 text-muted-foreground" />
@@ -24,12 +24,12 @@ export default function DashboardPage() {
           <CardContent>
             <div className="text-2xl font-bold">Launch Ready</div>
             <p className="text-xs text-muted-foreground">Keep your skills and projects updated.</p>
-            <Button asChild variant="outline" size="sm" className="mt-4">
+            <Button asChild variant="secondary" size="sm" className="mt-4">
               <Link href="/profile">View Profile</Link>
             </Button>
           </CardContent>
         </Card>
-        <Card className="hover:shadow-lg transition-shadow">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">AI Mentor</CardTitle>
             <BotMessageSquare className="h-4 w-4 text-muted-foreground" />
@@ -37,12 +37,12 @@ export default function DashboardPage() {
           <CardContent>
             <div className="text-2xl font-bold">Ask Anything</div>
             <p className="text-xs text-muted-foreground">Get career advice or project ideas.</p>
-            <Button asChild variant="outline" size="sm" className="mt-4">
+            <Button asChild variant="secondary" size="sm" className="mt-4">
               <Link href="/mentor">Chat Now</Link>
             </Button>
           </CardContent>
         </Card>
-        <Card className="hover:shadow-lg transition-shadow">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Global Map</CardTitle>
             <Globe className="h-4 w-4 text-muted-foreground" />
@@ -50,12 +50,12 @@ export default function DashboardPage() {
           <CardContent>
             <div className="text-2xl font-bold">Connect Globally</div>
             <p className="text-xs text-muted-foreground">Find collaborators around the world.</p>
-            <Button asChild variant="outline" size="sm" className="mt-4">
+            <Button asChild variant="secondary" size="sm" className="mt-4">
               <Link href="/map">Explore Map</Link>
             </Button>
           </CardContent>
         </Card>
-        <Card className="hover:shadow-lg transition-shadow">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Campus Hub</CardTitle>
             <Building className="h-4 w-4 text-muted-foreground" />
@@ -63,7 +63,7 @@ export default function DashboardPage() {
           <CardContent>
             <div className="text-2xl font-bold">{currentUser.college}</div>
             <p className="text-xs text-muted-foreground">See what's happening on campus.</p>
-            <Button asChild variant="outline" size="sm" className="mt-4">
+            <Button asChild variant="secondary" size="sm" className="mt-4">
               <Link href="/campus/mit">Visit Hub</Link>
             </Button>
           </CardContent>
@@ -71,7 +71,7 @@ export default function DashboardPage() {
       </div>
 
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Featured Projects</h2>
+        <h2 className="text-3xl font-bold tracking-tighter">Featured Projects</h2>
         <div className="grid gap-6 mt-4 md:grid-cols-2 lg:grid-cols-3">
           {projects.slice(0, 3).map((project) => (
             <Card key={project.id} className="flex flex-col">

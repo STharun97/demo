@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
+import { SidebarProvider, Sidebar } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarNav } from '@/components/sidebar-nav';
 import { Header } from '@/components/header';
+import { AnimatedGradientBackground } from '@/components/animated-grid-pattern';
+import { Inter } from 'next/font/google'
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+})
+
 
 export const metadata: Metadata = {
   title: 'Nexus Launchpad',
@@ -16,25 +24,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased bg-background">
-        <SidebarProvider>
-          <Sidebar>
-            <SidebarNav />
-          </Sidebar>
-          <div className="flex flex-col w-full min-h-screen">
-            <Header />
-            <main className="flex-1 p-4 md:p-6 lg:p-8">
-              {children}
-            </main>
-          </div>
-        </SidebarProvider>
-        <Toaster />
+    <html lang="en" className='dark'>
+      <head />
+      <body className={`${inter.variable} font-body antialiased`}>
+        <AnimatedGradientBackground>
+          <SidebarProvider>
+            <Sidebar>
+              <SidebarNav />
+            </Sidebar>
+            <div className="flex flex-col w-full min-h-screen">
+              <Header />
+              <main className="flex-1 p-4 md:p-6 lg:p-8">
+                {children}
+              </main>
+            </div>
+          </SidebarProvider>
+          <Toaster />
+        </AnimatedGradientBackground>
       </body>
     </html>
   );

@@ -22,12 +22,14 @@ import { currentUser } from "@/lib/data";
 export function Header() {
   const isMobile = useIsMobile();
 
+  const commonClasses = "sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/60 backdrop-blur-xl"
+
   if (!isMobile) {
     return (
-      <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-6">
+      <header className={`${commonClasses} px-6`}>
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search projects, students..." className="pl-9" />
+          <Input placeholder="Search projects, students..." className="pl-9 bg-transparent" />
         </div>
         <UserMenu />
       </header>
@@ -35,18 +37,23 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4">
+    <header className={`${commonClasses} justify-between px-4`}>
       <Sheet>
         <SheetTrigger asChild>
-          <Button size="icon" variant="outline">
+          <Button size="icon" variant="ghost">
             <Menu className="h-5 w-5" />
             <span className="sr-only">Open Menu</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="pr-0 bg-card">
+        <SheetContent side="left" className="pr-0 bg-card/80 backdrop-blur-xl border-r">
           <SidebarNav />
         </SheetContent>
       </Sheet>
+       <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
+          <div className="w-7 h-7 bg-primary rounded-full flex items-center justify-center">
+            <Rocket className="w-4 h-4 text-primary-foreground" />
+          </div>
+        </Link>
       <UserMenu />
     </header>
   );
@@ -57,13 +64,13 @@ function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-9 w-9 rounded-full">
-          <Avatar className="h-9 w-9">
+          <Avatar className="h-9 w-9 border-2 border-primary/50">
             <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
             <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56" align="end" forceMount>
+      <DropdownMenuContent className="w-56 glassmorphism" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium leading-none">{currentUser.name}</p>

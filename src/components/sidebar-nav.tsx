@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -21,27 +22,36 @@ export function SidebarNav() {
 
   return (
     <div className="flex h-full flex-col">
-       <div className="flex items-center gap-2 p-4 border-b">
+       <div className="flex items-center gap-3 p-4 border-b">
          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
             <Rocket className="w-5 h-5 text-primary-foreground" />
          </div>
-         <h1 className="text-xl font-bold text-foreground">Nexus Launchpad</h1>
+         <h1 className="text-xl font-bold tracking-tighter text-foreground">Nexus Launchpad</h1>
       </div>
       <ScrollArea className="flex-1">
-        <nav className="grid items-start gap-1 p-4 text-sm font-medium">
-          {mainNav.map(({ href, label, icon: Icon }) => (
-            <Button
-              key={href}
-              asChild
-              variant={pathname === href ? "secondary" : "ghost"}
-              className="justify-start"
-            >
-              <Link href={href}>
-                <Icon className="mr-3 h-5 w-5" />
-                {label}
-              </Link>
-            </Button>
-          ))}
+        <nav className="grid items-start gap-1 p-2 text-sm font-medium">
+          {mainNav.map(({ href, label, icon: Icon }) => {
+            const isActive = pathname === href;
+            return (
+              <Button
+                key={href}
+                asChild
+                variant="ghost"
+                className={cn("justify-start relative", isActive && "bg-secondary text-primary-foreground")}
+              >
+                <Link href={href}>
+                  {isActive && (
+                    <motion.div 
+                      layoutId="active-nav-indicator"
+                      className="absolute left-0 top-0 h-full w-1 bg-primary rounded-r-full"
+                    />
+                  )}
+                  <Icon className="mr-3 h-5 w-5" />
+                  {label}
+                </Link>
+              </Button>
+            );
+          })}
         </nav>
       </ScrollArea>
     </div>
