@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { ThumbsUp, MessageSquare, PenSquare } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 
-export default function CampusPage({ params }: { params: { id: string } }) {
+export default async function CampusPage({ params }: { params: { id: string } }) {
   const campus = campuses.find((c) => c.id === params.id);
 
   if (!campus) {
