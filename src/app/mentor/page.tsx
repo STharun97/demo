@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { useFormState } from "react-dom";
+import { useState, useRef, useEffect, useActionState } from "react";
 import { getAIMentorResponse } from "./actions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,7 +21,7 @@ const initialState = {
 };
 
 export default function MentorPage() {
-  const [state, formAction] = useFormState(getAIMentorResponse, initialState);
+  const [state, formAction, isPending] = useActionState(getAIMentorResponse, initialState);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -30,7 +29,6 @@ export default function MentorPage() {
     },
   ]);
   const [input, setInput] = useState("");
-  const [isPending, setIsPending] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -40,13 +38,11 @@ export default function MentorPage() {
         ...prev,
         { role: "assistant", content: state.message },
       ]);
-      setIsPending(false);
     } else if (state.error) {
       setMessages((prev) => [
         ...prev,
         { role: "assistant", content: `Sorry, something went wrong: ${state.error}` },
       ]);
-      setIsPending(false);
     }
   }, [state]);
 
@@ -64,7 +60,6 @@ export default function MentorPage() {
     if (!query) return;
 
     setMessages((prev) => [...prev, { role: "user", content: query }]);
-    setIsPending(true);
     formAction(formData);
     setInput("");
   };
