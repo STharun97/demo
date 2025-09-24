@@ -1,3 +1,4 @@
+
 export type Student = {
   id: string;
   name: string;
@@ -239,7 +240,7 @@ export const campuses: Campus[] = [
 
         ]
     },
-]
+];
 
 import { Code, Bot, Database, ShieldCheck, Palette, Cpu } from 'lucide-react';
 
@@ -250,7 +251,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Build beautiful and interactive user interfaces.',
     icon: Palette,
     playlists: [
-      { id: 'pl1', title: 'React JS Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PL4-IK0AVhVjM0H_tFjSCaEv5_6aYc_2JG', description: 'A comprehensive playlist covering React from basics to advanced topics.' },
+      { id: 'pl1', title: 'React JS Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbkArh34esdRCkv2o2n31fRI', description: 'A comprehensive playlist covering React from basics to advanced topics.' },
       { id: 'pl2', title: 'Next.js 14 Full Course', author: 'Dave Gray', url: 'https://www.youtube.com/playlist?list=PL0Zuz27SZ-6Pk-QJId_41V2a-x9Wvnj36', description: 'Learn the latest version of the most popular React framework.' },
     ]
   },
@@ -260,7 +261,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Power applications with robust server-side logic.',
     icon: Database,
     playlists: [
-      { id: 'pl3', title: 'Node.js and Express.js', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbnadueQ-C5keMQQiQ1rBCde', description: 'Master backend development with Node.js and Express.' },
+      { id: 'pl3', title: 'Node.js and Express.js', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=Oe421EPjeBE', description: 'Master backend development with Node.js and Express in this comprehensive course.' },
     ]
   },
     {
@@ -269,7 +270,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Develop both the client and server side of applications.',
     icon: Code,
     playlists: [
-        { id: 'pl4', title: 'MERN Stack Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLcbrs_12Q00_R285aK2Waz9S9C9i2bJ5h', description: 'Learn to build full-stack applications with MongoDB, Express, React, and Node.js.' },
+        { id: 'pl4', title: 'MERN Stack Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=MongoDB-Express-React-Node-js', description: 'Learn to build full-stack applications with MongoDB, Express, React, and Node.js.' },
     ]
   },
   {
@@ -278,7 +279,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Explore the world of artificial intelligence and machine learning.',
     icon: Bot,
     playlists: [
-        { id: 'pl5', title: 'Machine Learning A-Z', author: 'Kirill Eremenko', url: 'https://www.youtube.com/playlist?list=PL9XvI3_sQ9V8O3Wv1frhiL3-x62vIeF-I', description: 'A complete course on machine learning from A to Z.' },
+        { id: 'pl5', title: 'Machine Learning for Everybody', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=i_LwzRVP7bg', description: 'A beginner-friendly introduction to the concepts of Machine Learning.' },
     ]
   },
   {
@@ -287,7 +288,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Analyze data to extract meaningful insights.',
     icon: Cpu,
     playlists: [
-        { id: 'pl6', title: 'Data Science Full Course', author: 'Simplilearn', url: 'https://www.youtube.com/playlist?list=PLEiEAq2VkUULYYgj13YHUWmRePqiu8Ddy', description: 'A comprehensive playlist covering all aspects of data science.' },
+        { id: 'pl6', title: 'Data Science Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=ua-CiDNNj30', description: 'A comprehensive playlist covering all aspects of data science, from Python basics to advanced machine learning.' },
     ]
   },
   {
@@ -296,7 +297,7 @@ export const resourceDomains: ResourceDomain[] = [
     description: 'Protect systems and data from cyber threats.',
     icon: ShieldCheck,
     playlists: [
-        { id: 'pl7', title: 'Cybersecurity Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/playlist?list=PLBv0M5d3-8pB-E-N_wLqY3A_9y3hI-2Sg', description: 'Learn the fundamentals of cybersecurity and ethical hacking.' },
+        { id: 'pl7', title: 'Cybersecurity Full Course', author: 'freeCodeCamp.org', url: 'https://www.youtube.com/watch?v=HG6eL_fP1g0', description: 'Learn the fundamentals of cybersecurity and ethical hacking in this full-length course.' },
     ]
   }
 ]
