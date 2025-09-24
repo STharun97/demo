@@ -25,10 +25,13 @@ export async function getAIMentorResponse(
   const newHistory: Message[] = [...history, { role: "user", content: query }];
 
   try {
+    // The history for the AI should not include the very first welcome message.
+    // It should also not include the current query, which is passed separately.
+    const aiHistory = history.slice(1);
+
     const input: AIMentorGuidanceInput = { 
       query,
-      // Pass all messages except the very first assistant welcome message
-      history: history.slice(1)
+      history: aiHistory
     };
     
     const response = await getAIMentorGuidance(input);
