@@ -13,7 +13,17 @@ export async function getAIMentorResponse(
 ) {
   const query = formData.get("query") as string;
   const historyString = formData.get("history") as string;
-  const history: Message[] = historyString ? JSON.parse(historyString) : [];
+  let history: Message[] = [];
+
+  try {
+    history = historyString ? JSON.parse(historyString) : [];
+  } catch(e) {
+    console.error("Failed to parse history", e);
+    return {
+      messages: [],
+      error: "Failed to parse conversation history.",
+    };
+  }
 
   if (!query) {
     return {
@@ -26,12 +36,11 @@ export async function getAIMentorResponse(
 
   try {
     // The history for the AI should not include the very first welcome message.
-    // It should also not include the current query, which is passed separately.
-    const aiHistory = history.slice(1);
+    const aiHistory = history.filter(msg => msg.role !== 'assistant' || msg.content !== "Hello! I'm your personal AI Mentor. How can I help you with your career, projects, or startup ideas today?");
 
     const input: AIMentorGuidanceInput = { 
       query,
-      history: aiHistory
+      history: aiHistory.map(m => ({role: m.role, content: m.content})) // Ensure we only pass expected fields
     };
     
     const response = await getAIMentorGuidance(input);

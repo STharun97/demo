@@ -43,11 +43,7 @@ const prompt = ai.definePrompt({
   {{#if history}}
   This is the conversation history so far:
   {{#each history}}
-  {{#if (eq role 'user')}}
-  Student: {{content}}
-  {{else}}
-  AI Mentor: {{content}}
-  {{/if}}
+  {{role}}: {{content}}
   {{/each}}
   {{/if}}
 
