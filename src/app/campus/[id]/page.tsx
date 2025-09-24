@@ -4,9 +4,7 @@ import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ThumbsUp, MessageSquare, PenSquare } from 'lucide-react';
-import { Textarea } from '@/components/ui/textarea';
-import { createPost } from './actions';
+import { ThumbsUp, MessageSquare } from 'lucide-react';
 import { PostForm } from './components/post-form';
 
 export default async function CampusPage({ params }: { params: { id: string } }) {
