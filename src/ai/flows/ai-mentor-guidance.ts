@@ -13,6 +13,10 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AIMentorGuidanceInputSchema = z.object({
+  history: z.array(z.object({
+    role: z.enum(['user', 'assistant']),
+    content: z.string(),
+  })).optional().describe('The chat history between the user and the assistant.'),
   query: z
     .string()
     .describe(
@@ -35,6 +39,17 @@ const prompt = ai.definePrompt({
   input: {schema: AIMentorGuidanceInputSchema},
   output: {schema: AIMentorGuidanceOutputSchema},
   prompt: `You are an AI mentor bot providing career path and project guidance to students.
+  
+  {{#if history}}
+  Here is the conversation history:
+  {{#each history}}
+  {{#if (eq role 'user')}}
+  Student: {{content}}
+  {{else}}
+  AI Mentor: {{content}}
+  {{/if}}
+  {{/each}}
+  {{/if}}
 
   A student is asking for your guidance:
   {{{query}}}

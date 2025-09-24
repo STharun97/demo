@@ -15,36 +15,23 @@ interface Message {
   content: string;
 }
 
-const initialState = {
-  message: "",
+const initialState: { messages: Message[]; error: string | null } = {
+  messages: [
+    {
+      role: "assistant",
+      content: "Hello! I'm your personal AI Mentor. How can I help you with your career, projects, or startup ideas today?",
+    },
+  ],
   error: null,
 };
 
 export default function MentorPage() {
   const [state, formAction, isPending] = useActionState(getAIMentorResponse, initialState);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content: "Hello! I'm your personal AI Mentor. How can I help you with your career, projects, or startup ideas today?",
-    },
-  ]);
   const [input, setInput] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (state.message) {
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: state.message },
-      ]);
-    } else if (state.error) {
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: `Sorry, something went wrong: ${state.error}` },
-      ]);
-    }
-  }, [state]);
+  const messages = state.messages;
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -56,10 +43,7 @@ export default function MentorPage() {
   }, [messages]);
 
   const handleFormSubmit = (formData: FormData) => {
-    const query = formData.get("query") as string;
-    if (!query) return;
-
-    setMessages((prev) => [...prev, { role: "user", content: query }]);
+    formData.append('history', JSON.stringify(messages));
     formAction(formData);
     setInput("");
   };
