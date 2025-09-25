@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { currentUser, students, projects } from "@/lib/data";
@@ -5,9 +6,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Briefcase, Code, Link as LinkIcon, Mail, UserPlus, FileText } from "lucide-react";
+import { Briefcase, Code, Link as LinkIcon, Mail, UserPlus, FileText, User, Users, FolderKanban } from "lucide-react";
 import ResumeButton from "./components/resume-button";
+import ProfileNav from "./components/profile-nav";
 
 export default function ProfilePage() {
   const userConnections = students.filter(s => currentUser.connections.includes(s.id));
@@ -41,71 +42,71 @@ export default function ProfilePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-          <Tabs defaultValue="about" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="about">About</TabsTrigger>
-              <TabsTrigger value="projects">Projects</TabsTrigger>
-              <TabsTrigger value="skills">Skills</TabsTrigger>
-              <TabsTrigger value="connections">Connections</TabsTrigger>
-            </TabsList>
-            <TabsContent value="about" className="mt-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>About {currentUser.name.split(' ')[0]}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-foreground/90 leading-relaxed">
-                  <p>{currentUser.bio}</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="projects" className="mt-6">
-              <div className="space-y-4">
-                {currentUser.projects.map(project => (
-                   <Link href={`/projects/${project.id}`} key={project.id}>
-                    <Card className="hover:bg-muted/50 transition-colors">
-                      <CardHeader className="flex flex-row items-center gap-4">
-                          <Image src={project.imageUrl} alt={project.name} width={120} height={80} data-ai-hint="abstract project" className="rounded-lg object-cover w-32 h-20" />
-                          <div>
-                              <CardTitle className="text-lg">{project.name}</CardTitle>
-                              <CardDescription className="mt-1">{project.description}</CardDescription>
-                          </div>
-                      </CardHeader>
-                    </Card>
-                   </Link>
-                ))}
-              </div>
-            </TabsContent>
-            <TabsContent value="skills" className="mt-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Skill Set</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-2">
-                  {currentUser.skills.map(skill => (
-                    <Badge key={skill} variant="default" className="text-sm py-1 px-3 bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20">
-                      {skill}
-                    </Badge>
-                  ))}
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="connections" className="mt-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                {userConnections.map(conn => (
-                  <Card key={conn.id} className="flex items-center p-4 gap-4">
-                     <Avatar>
-                        <AvatarImage src={conn.avatarUrl} alt={conn.name} />
-                        <AvatarFallback>{conn.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="font-semibold">{conn.name}</p>
-                        <p className="text-sm text-muted-foreground">{conn.college}</p>
-                    </div>
+          <ProfileNav />
+          
+          <Card>
+            <CardHeader>
+              <CardTitle>About {currentUser.name.split(' ')[0]}</CardTitle>
+            </CardHeader>
+            <CardContent className="text-foreground/90 leading-relaxed">
+              <p>{currentUser.bio}</p>
+            </CardContent>
+          </Card>
+
+           <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><FolderKanban className="w-5 h-5 text-primary"/> Projects</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {currentUser.projects.map(project => (
+                  <Link href={`/projects/${project.id}`} key={project.id}>
+                  <Card className="hover:bg-muted/50 transition-colors">
+                    <CardHeader className="flex flex-row items-center gap-4">
+                        <Image src={project.imageUrl} alt={project.name} width={120} height={80} data-ai-hint="abstract project" className="rounded-lg object-cover w-32 h-20" />
+                        <div>
+                            <CardTitle className="text-lg">{project.name}</CardTitle>
+                            <CardDescription className="mt-1">{project.description}</CardDescription>
+                        </div>
+                    </CardHeader>
                   </Card>
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
+                  </Link>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Code className="w-5 h-5 text-primary"/> Skill Set</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {currentUser.skills.map(skill => (
+                <Badge key={skill} variant="default" className="text-sm py-1 px-3 bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20">
+                  {skill}
+                </Badge>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Users className="w-5 h-5 text-primary"/> Connections</CardTitle>
+            </CardHeader>
+             <CardContent className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {userConnections.map(conn => (
+                <Card key={conn.id} className="flex items-center p-4 gap-4">
+                    <Avatar>
+                      <AvatarImage src={conn.avatarUrl} alt={conn.name} />
+                      <AvatarFallback>{conn.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                      <p className="font-semibold">{conn.name}</p>
+                      <p className="text-sm text-muted-foreground">{conn.college}</p>
+                  </div>
+                </Card>
+              ))}
+            </CardContent>
+          </Card>
+
         </div>
         <div className="lg:col-span-1 space-y-6">
           <Card>
