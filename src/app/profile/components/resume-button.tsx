@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { generateAssetsAction } from "../actions";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle, FileText, Globe } from "lucide-react";
+import jsPDF from "jspdf";
+import { marked } from "marked";
 
 type AssetType = 'resume' | 'portfolio';
 
@@ -27,19 +29,52 @@ export default function ResumeButton({ profileData, type }: { profileData: strin
     }
 
     if (type === 'resume' && result.resume) {
-      const blob = new Blob([result.resume], { type: 'text/markdown' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "resume.md";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      toast({
-        title: "Success!",
-        description: "Your resume draft (resume.md) has been downloaded.",
-      });
+      try {
+        const doc = new jsPDF();
+        const html = await marked.parse(result.resume);
+
+        // Basic styling for the PDF
+        const pdfContent = `
+          <html>
+            <head>
+              <style>
+                body { font-family: 'Helvetica', 'sans-serif'; font-size: 12px; line-height: 1.6; }
+                h1, h2, h3 { font-family: 'Times', 'serif'; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 15px;}
+                h1 { font-size: 24px; }
+                h2 { font-size: 18px; }
+                h3 { font-size: 16px; }
+                a { color: #007bff; text-decoration: none; }
+                ul { padding-left: 20px; }
+                li { margin-bottom: 5px; }
+              </style>
+            </head>
+            <body>${html}</body>
+          </html>
+        `;
+
+        doc.html(pdfContent, {
+          callback: function (doc) {
+            doc.save("resume.pdf");
+            toast({
+              title: "Success!",
+              description: "Your resume (resume.pdf) has been downloaded.",
+            });
+          },
+          x: 10,
+          y: 10,
+          width: 190,
+          windowWidth: 800,
+        });
+
+      } catch (e) {
+        console.error("Failed to generate PDF", e);
+        toast({
+          title: "PDF Generation Failed",
+          description: "Could not create the PDF file. Please try again.",
+          variant: "destructive",
+        });
+      }
+
     } else if (type === 'portfolio' && result.portfolio) {
       const blob = new Blob([result.portfolio], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
@@ -58,7 +93,7 @@ export default function ResumeButton({ profileData, type }: { profileData: strin
   };
 
   const Icon = type === 'resume' ? FileText : Globe;
-  const label = type === 'resume' ? 'Generate Markdown Resume' : 'Generate Portfolio Site';
+  const label = type === 'resume' ? 'Generate PDF Resume' : 'Generate Portfolio Site';
 
   return (
     <Button onClick={handleGenerate} disabled={isLoading} className="w-full">
