@@ -27,18 +27,21 @@ export default function ResumeButton({ profileData, type }: { profileData: strin
     }
 
     if (type === 'resume' && result.resume) {
+      const blob = new Blob([result.resume], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.href = `data:application/pdf;base64,${result.resume}`;
-      link.download = "resume.pdf";
+      link.href = url;
+      link.download = "resume.md";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(url);
       toast({
         title: "Success!",
-        description: "Your resume has been downloaded.",
+        description: "Your resume draft (resume.md) has been downloaded.",
       });
     } else if (type === 'portfolio' && result.portfolio) {
-      const blob = new Blob([Buffer.from(result.portfolio, 'base64')], { type: 'text/html' });
+      const blob = new Blob([result.portfolio], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -49,13 +52,13 @@ export default function ResumeButton({ profileData, type }: { profileData: strin
       URL.revokeObjectURL(url);
       toast({
         title: "Success!",
-        description: "Your portfolio website has been downloaded.",
+        description: "Your portfolio website (portfolio.html) has been downloaded.",
       });
     }
   };
 
   const Icon = type === 'resume' ? FileText : Globe;
-  const label = type === 'resume' ? 'Generate PDF Resume' : 'Generate Portfolio Site';
+  const label = type === 'resume' ? 'Generate Markdown Resume' : 'Generate Portfolio Site';
 
   return (
     <Button onClick={handleGenerate} disabled={isLoading} className="w-full">
