@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { generateAssetsAction } from "../actions";
+import { generateResumeAction, generatePortfolioAction } from "../actions";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle, FileText, Globe } from "lucide-react";
 import jsPDF from "jspdf";
@@ -16,80 +17,93 @@ export default function ResumeButton({ profileData, type }: { profileData: strin
 
   const handleGenerate = async () => {
     setIsLoading(true);
-    const result = await generateAssetsAction({ profileData });
-    setIsLoading(false);
 
-    if (result.error) {
-      toast({
-        title: "Generation Failed",
-        description: result.error,
-        variant: "destructive",
-      });
-      return;
-    }
+    if (type === 'resume') {
+        const result = await generateResumeAction({ profileData });
+        if (result.error || !result.resume) {
+          toast({
+            title: "Generation Failed",
+            description: result.error || "Could not generate resume.",
+            variant: "destructive",
+          });
+          setIsLoading(false);
+          return;
+        }
 
-    if (type === 'resume' && result.resume) {
-      try {
-        const doc = new jsPDF();
-        const html = await marked.parse(result.resume);
-
-        // Basic styling for the PDF
-        const pdfContent = `
-          <html>
-            <head>
-              <style>
-                body { font-family: 'Helvetica', 'sans-serif'; font-size: 12px; line-height: 1.6; }
-                h1, h2, h3 { font-family: 'Times', 'serif'; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 15px;}
-                h1 { font-size: 24px; }
-                h2 { font-size: 18px; }
-                h3 { font-size: 16px; }
-                a { color: #007bff; text-decoration: none; }
-                ul { padding-left: 20px; }
-                li { margin-bottom: 5px; }
-              </style>
-            </head>
-            <body>${html}</body>
-          </html>
-        `;
-
-        doc.html(pdfContent, {
-          callback: function (doc) {
-            doc.save("resume.pdf");
-            toast({
-              title: "Success!",
-              description: "Your resume (resume.pdf) has been downloaded.",
+        try {
+            const doc = new jsPDF();
+            const html = await marked.parse(result.resume);
+    
+            // Basic styling for the PDF
+            const pdfContent = `
+              <html>
+                <head>
+                  <style>
+                    body { font-family: 'Helvetica', 'sans-serif'; font-size: 12px; line-height: 1.6; }
+                    h1, h2, h3 { font-family: 'Times', 'serif'; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 15px;}
+                    h1 { font-size: 24px; }
+                    h2 { font-size: 18px; }
+                    h3 { font-size: 16px; }
+                    a { color: #007bff; text-decoration: none; }
+                    ul { padding-left: 20px; }
+                    li { margin-bottom: 5px; }
+                  </style>
+                </head>
+                <body>${html}</body>
+              </html>
+            `;
+    
+            doc.html(pdfContent, {
+              callback: function (doc) {
+                doc.save("resume.pdf");
+                toast({
+                  title: "Success!",
+                  description: "Your resume (resume.pdf) has been downloaded.",
+                });
+              },
+              x: 10,
+              y: 10,
+              width: 190,
+              windowWidth: 800,
             });
-          },
-          x: 10,
-          y: 10,
-          width: 190,
-          windowWidth: 800,
-        });
+    
+          } catch (e) {
+            console.error("Failed to generate PDF", e);
+            toast({
+              title: "PDF Generation Failed",
+              description: "Could not create the PDF file. Please try again.",
+              variant: "destructive",
+            });
+          }
 
-      } catch (e) {
-        console.error("Failed to generate PDF", e);
+    } else if (type === 'portfolio') {
+        const result = await generatePortfolioAction({ profileData });
+        if (result.error || !result.portfolio) {
+          toast({
+            title: "Generation Failed",
+            description: result.error || "Could not generate portfolio.",
+            variant: "destructive",
+          });
+          setIsLoading(false);
+          return;
+        }
+
+        const blob = new Blob([result.portfolio], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "portfolio.html";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
         toast({
-          title: "PDF Generation Failed",
-          description: "Could not create the PDF file. Please try again.",
-          variant: "destructive",
+            title: "Success!",
+            description: "Your portfolio website (portfolio.html) has been downloaded.",
         });
-      }
-
-    } else if (type === 'portfolio' && result.portfolio) {
-      const blob = new Blob([result.portfolio], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "portfolio.html";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      toast({
-        title: "Success!",
-        description: "Your portfolio website (portfolio.html) has been downloaded.",
-      });
     }
+
+    setIsLoading(false);
   };
 
   const Icon = type === 'resume' ? FileText : Globe;
