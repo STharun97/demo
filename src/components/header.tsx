@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Search, Settings, User, LogOut } from "lucide-react";
+import { Menu, Search, Settings, User, LogOut, Rocket } from "lucide-react";
 import Link from "next/link";
 import { SidebarNav } from "./sidebar-nav";
 import { useIsMobile } from "@/hooks/use-mobile";
