@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { currentUser, students, projects } from "@/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -60,15 +61,17 @@ export default function ProfilePage() {
             <TabsContent value="projects" className="mt-6">
               <div className="space-y-4">
                 {currentUser.projects.map(project => (
-                   <Card key={project.id}>
-                     <CardHeader className="flex flex-row items-center gap-4">
-                        <Image src={project.imageUrl} alt={project.name} width={120} height={80} data-ai-hint="abstract project" className="rounded-lg object-cover w-32 h-20" />
-                        <div>
-                            <CardTitle className="text-lg">{project.name}</CardTitle>
-                            <CardDescription className="mt-1">{project.description}</CardDescription>
-                        </div>
-                     </CardHeader>
-                   </Card>
+                   <Link href={`/projects/${project.id}`} key={project.id}>
+                    <Card className="hover:bg-muted/50 transition-colors">
+                      <CardHeader className="flex flex-row items-center gap-4">
+                          <Image src={project.imageUrl} alt={project.name} width={120} height={80} data-ai-hint="abstract project" className="rounded-lg object-cover w-32 h-20" />
+                          <div>
+                              <CardTitle className="text-lg">{project.name}</CardTitle>
+                              <CardDescription className="mt-1">{project.description}</CardDescription>
+                          </div>
+                      </CardHeader>
+                    </Card>
+                   </Link>
                 ))}
               </div>
             </TabsContent>

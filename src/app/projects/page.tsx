@@ -1,12 +1,49 @@
+
+'use client';
+
 import Image from "next/image";
-import { projects } from "@/lib/data";
+import Link from "next/link";
+import { useState, useMemo } from "react";
+import { projects as allProjects } from "@/lib/data";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { ArrowUp, PlusCircle } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ArrowUp, PlusCircle, MoreVertical, Trash2, Edit, ArrowDown, ArrowUpAZ, Calendar } from "lucide-react";
+
+type SortKey = 'votes' | 'name' | 'date';
 
 export default function ProjectsPage() {
+  const [projects, setProjects] = useState(allProjects);
+  const [sortKey, setSortKey] = useState<SortKey>('votes');
+  const [sortAsc, setSortAsc] = useState(false);
+
+  const sortedProjects = useMemo(() => {
+    return [...projects].sort((a, b) => {
+      if (sortKey === 'name') {
+        return sortAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+      }
+      if (sortKey === 'votes') {
+         return sortAsc ? a.votes - b.votes : b.votes - a.votes;
+      }
+       // Simple date sort, assuming ids are sortable by date for now
+      if (sortKey === 'date') {
+         return sortAsc ? a.id.localeCompare(b.id) : b.id.localeCompare(a.id);
+      }
+      return 0;
+    });
+  }, [projects, sortKey, sortAsc]);
+  
+  const handleSort = (key: SortKey) => {
+    if (key === sortKey) {
+        setSortAsc(!sortAsc);
+    } else {
+        setSortKey(key);
+        setSortAsc(false);
+    }
+  }
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -14,14 +51,35 @@ export default function ProjectsPage() {
           <h1 className="text-3xl font-bold tracking-tight">Project Showcase</h1>
           <p className="text-muted-foreground mt-1">Discover, support, and get inspired by projects from fellow students.</p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Create Project
-        </Button>
+        <div className="flex gap-2">
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="outline">
+                        {sortAsc ? <ArrowUp className="mr-2 h-4 w-4" /> : <ArrowDown className="mr-2 h-4 w-4" />}
+                        Sort by: {sortKey.charAt(0).toUpperCase() + sortKey.slice(1)}
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    <DropdownMenuItem onClick={() => handleSort('votes')}>
+                        <ArrowUp className="mr-2 h-4 w-4" /> Votes
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleSort('name')}>
+                        <ArrowUpAZ className="mr-2 h-4 w-4" /> Name
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleSort('date')}>
+                        <Calendar className="mr-2 h-4 w-4" /> Date
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+            <Button>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Create Project
+            </Button>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {projects.sort((a,b) => b.votes - a.votes).map((project) => (
+        {sortedProjects.map((project) => (
           <Card key={project.id} className="flex flex-col group overflow-hidden transition-all hover:shadow-xl">
              <div className="relative h-48 w-full overflow-hidden">
                 <Image
@@ -31,11 +89,28 @@ export default function ProjectsPage() {
                     data-ai-hint="project abstract"
                     className="object-cover transition-transform group-hover:scale-105"
                 />
+                 <div className="absolute top-2 right-2">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="secondary" size="icon" className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <MoreVertical className="h-4 w-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem><Edit className="mr-2 h-4 w-4" />Edit</DropdownMenuItem>
+                            <DropdownMenuItem className="text-destructive">
+                                <Trash2 className="mr-2 h-4 w-4" />Delete
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
              </div>
 
             <CardHeader>
-              <CardTitle>{project.name}</CardTitle>
+                <Link href={`/projects/${project.id}`}>
+                    <CardTitle className="hover:text-primary transition-colors">{project.name}</CardTitle>
+                </Link>
               <div className="flex flex-wrap gap-2 pt-2">
                 {project.tags.map(tag => (
                   <Badge key={tag} variant="secondary">{tag}</Badge>
