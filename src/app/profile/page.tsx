@@ -58,10 +58,10 @@ export default function ProfilePage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-primary"/>
-                AI Resume Builder
+                AI Tools
               </CardTitle>
               <CardDescription>
-                Generate a professional resume or portfolio website with one click.
+                Generate a professional resume or a portfolio website with one click.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">

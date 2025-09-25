@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { currentUser, students } from "@/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,7 +21,7 @@ export default function ConnectionsPage() {
             <Input placeholder="Search connections..." className="flex-1 md:w-auto" />
             <Button>
             <UserPlus className="mr-2 h-4 w-4" />
-            Add Connection
+            Find Connections
             </Button>
         </div>
       </div>
@@ -29,11 +30,13 @@ export default function ConnectionsPage() {
         {userConnections.map(conn => (
           <Card key={conn.id} className="text-center">
             <CardContent className="p-6">
-              <Avatar className="h-24 w-24 mx-auto mb-4 border-4 border-primary/20">
-                <AvatarImage src={conn.avatarUrl} alt={conn.name} />
-                <AvatarFallback>{conn.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <h3 className="text-lg font-semibold">{conn.name}</h3>
+              <Link href="#">
+                <Avatar className="h-24 w-24 mx-auto mb-4 border-4 border-transparent hover:border-primary/50 transition-colors">
+                  <AvatarImage src={conn.avatarUrl} alt={conn.name} />
+                  <AvatarFallback>{conn.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <h3 className="text-lg font-semibold hover:text-primary transition-colors">{conn.name}</h3>
+              </Link>
               <p className="text-sm text-muted-foreground">{conn.college}</p>
             </CardContent>
             <div className="flex flex-col gap-2 p-4 border-t">
@@ -51,6 +54,11 @@ export default function ConnectionsPage() {
             </div>
           </Card>
         ))}
+         {userConnections.length === 0 && (
+            <Card className="sm:col-span-2 lg:col-span-3 xl:col-span-4 text-center p-8">
+                <p className="text-muted-foreground">Your network is empty. Start finding new connections!</p>
+            </Card>
+         )}
       </div>
     </div>
   );

@@ -1,3 +1,5 @@
+
+import Link from 'next/link';
 import { currentUser } from "@/lib/data";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,9 +15,15 @@ export default function SkillsPage() {
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle>My Skills</CardTitle>
-          <CardDescription>This is a list of skills you have on your profile.</CardDescription>
+        <CardHeader className="flex flex-row justify-between items-center">
+          <div>
+            <CardTitle>My Skills</CardTitle>
+            <CardDescription>This is a list of skills you have on your profile.</CardDescription>
+          </div>
+           <Button>
+                <PlusCircle className="w-4 h-4 mr-2" />
+                Add New Skill
+            </Button>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-3">
           {currentUser.skills.map(skill => (
@@ -23,6 +31,9 @@ export default function SkillsPage() {
               {skill}
             </Badge>
           ))}
+           {currentUser.skills.length === 0 && (
+            <p className="text-sm text-muted-foreground">You haven't added any skills yet. Click "Add New Skill" to start.</p>
+          )}
         </CardContent>
       </Card>
 
@@ -31,21 +42,20 @@ export default function SkillsPage() {
             <CardTitle>Develop Your Skills</CardTitle>
             <CardDescription>Expand your knowledge and add new capabilities to your profile.</CardDescription>
         </CardHeader>
-        <CardContent className="grid sm:grid-cols-3 gap-4">
-            <Button variant="outline" size="lg" className="h-auto py-4 flex-col gap-2">
-                <PlusCircle className="w-6 h-6 text-primary" />
-                <span className="font-semibold">Add New Skill</span>
-                <span className="text-xs text-muted-foreground">Add a skill you already have.</span>
+        <CardContent className="grid sm:grid-cols-2 gap-4">
+            <Button variant="outline" size="lg" className="h-auto py-4 flex-col gap-2 items-start text-left" asChild>
+                <Link href="/resources">
+                    <Lightbulb className="w-6 h-6 text-primary mb-2" />
+                    <span className="font-semibold">Learn a Skill</span>
+                    <span className="text-xs text-muted-foreground font-normal">Browse tutorials and courses in the Resources Hub.</span>
+                </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-auto py-4 flex-col gap-2">
-                <Lightbulb className="w-6 h-6 text-primary" />
-                <span className="font-semibold">Learn a Skill</span>
-                <span className="text-xs text-muted-foreground">Go to the resources page.</span>
-            </Button>
-            <Button variant="outline" size="lg" className="h-auto py-4 flex-col gap-2">
-                <BrainCircuit className="w-6 h-6 text-primary" />
-                <span className="font-semibold">Get Suggestions</span>
-                <span className="text-xs text-muted-foreground">Ask the AI Mentor for ideas.</span>
+            <Button variant="outline" size="lg" className="h-auto py-4 flex-col gap-2 items-start text-left" asChild>
+                <Link href="/mentor">
+                    <BrainCircuit className="w-6 h-6 text-primary mb-2" />
+                    <span className="font-semibold">Get AI Suggestions</span>
+                    <span className="text-xs text-muted-foreground font-normal">Ask the AI Mentor for personalized skill recommendations.</span>
+                </Link>
             </Button>
         </CardContent>
       </Card>

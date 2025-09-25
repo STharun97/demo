@@ -82,13 +82,16 @@ export default function ProjectsPage() {
         {sortedProjects.map((project) => (
           <Card key={project.id} className="flex flex-col group overflow-hidden transition-all hover:shadow-xl">
              <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                    src={project.imageUrl}
-                    alt={project.name}
-                    fill
-                    data-ai-hint="project abstract"
-                    className="object-cover transition-transform group-hover:scale-105"
-                />
+                <Link href={`/projects/${project.id}`} className="absolute inset-0">
+                  <Image
+                      src={project.imageUrl}
+                      alt={project.name}
+                      fill
+                      data-ai-hint="project abstract"
+                      className="object-cover transition-transform group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                </Link>
                  <div className="absolute top-2 right-2">
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -104,7 +107,6 @@ export default function ProjectsPage() {
                         </DropdownMenuContent>
                     </DropdownMenu>
                  </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
              </div>
 
             <CardHeader>
@@ -118,7 +120,7 @@ export default function ProjectsPage() {
               </div>
             </CardHeader>
             <CardContent className="flex-grow">
-              <p className="text-sm text-muted-foreground">{project.description}</p>
+              <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
             </CardContent>
             <CardFooter className="flex justify-between items-center">
               <div className="flex -space-x-2">
