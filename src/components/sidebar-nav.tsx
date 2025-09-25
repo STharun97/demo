@@ -6,12 +6,14 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Building, Globe, LayoutGrid, BotMessageSquare, Rocket, UserCircle, Library } from "lucide-react";
+import { Building, Globe, LayoutGrid, BotMessageSquare, Rocket, UserCircle, Library, Code, Users } from "lucide-react";
 
 const mainNav = [
   { href: "/", label: "Dashboard", icon: LayoutGrid },
   { href: "/profile", label: "Profile", icon: UserCircle },
   { href: "/projects", label: "Projects", icon: Rocket },
+  { href: "/skills", label: "Skills", icon: Code },
+  { href: "/connections", label: "Connections", icon: Users },
   { href: "/mentor", label: "AI Mentor", icon: BotMessageSquare },
   { href: "/campus", label: "Campus Hubs", icon: Building },
   { href: "/resources", label: "Resources", icon: Library },
@@ -31,7 +33,7 @@ export function SidebarNav() {
       <ScrollArea className="flex-1">
         <nav className="grid items-start gap-1 p-2 text-sm font-medium">
           {mainNav.map(({ href, label, icon: Icon }) => {
-            const isActive = pathname === href;
+            const isActive = pathname.startsWith(href) && (href !== "/" || pathname === "/");
             return (
               <Button
                 key={href}

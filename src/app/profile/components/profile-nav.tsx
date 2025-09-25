@@ -9,15 +9,15 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { name: "About", href: "/profile", icon: User },
   { name: "Projects", href: "/projects", icon: FolderKanban },
-  { name: "Skills", href: "#", icon: Code },
-  { name: "Connections", href: "#", icon: Users },
+  { name: "Skills", href: "/skills", icon: Code },
+  { name: "Connections", href: "/connections", icon: Users },
 ];
 
 export default function ProfileNav() {
   const pathname = usePathname();
 
   return (
-    <div className="p-1.5 rounded-lg bg-muted grid grid-cols-4 gap-1">
+    <div className="p-1.5 rounded-lg bg-muted grid grid-cols-2 sm:grid-cols-4 gap-1">
       {navItems.map((item) => (
         <Link
           key={item.name}
